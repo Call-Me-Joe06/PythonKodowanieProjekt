@@ -6,7 +6,7 @@ x = np.arange(1,51, 1)
 y = np.random.randint(-15, 35, size=50)
 
 # =======================================================================================================
-# matplotlib - wykres liniowy z trzema seriami danych (°C, °F, K) oraz linią odniesienia dla 0°C (32°F)==
+# matplotlib - wykres liniowy z trzema seriami danych (°C, °F, K) oraz linią odniesienia dla 0°C (32°F) =
 # =======================================================================================================
 
 plt.plot(x,y, color='purple', marker='o', linestyle='-', label='Temperatura (°C)')
@@ -19,9 +19,9 @@ plt.title('Temperatura na przestrzeni 50 dni')
 plt.legend()
 plt.show()
 
-# =======================================================================================================
-# 
-# =======================================================================================================
+# =================================================================================================================
+# matplotlib - wykres liniowy z trzema seriami danych (°C, °F, K) oraz linią odniesienia dla 0°C (32°F) - funkcja =
+# =================================================================================================================
 
 fig, ax = plt.subplots()
 ax.plot(x,y, color='purple', marker='o', linestyle='-', label='Temperatura (°C)')
