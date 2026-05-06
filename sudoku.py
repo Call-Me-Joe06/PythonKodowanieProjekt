@@ -17,11 +17,11 @@ class SudokuGUI:
         self.diff_frame = tk.Frame(self.root)
         self.diff_frame.pack(pady=20)
         
-        tk.Label(self.diff_frame, text="Wybierz poziom trudności:", font=("Arial", 14)).pack(pady=10)
+        tk.Label(self.diff_frame, text="Choose Difficulty Level:", font=("Calibri", 14)).pack(pady=10)
         
-        difficulties = [("Łatwy", 30), ("Średni", 45), ("Trudny", 55)]
+        difficulties = [("Easy", 30), ("Medium", 45), ("Hard", 55)]
         for level, remove_count in difficulties:
-            btn = tk.Button(self.diff_frame, text=level, width=15, font=("Arial", 12),
+            btn = tk.Button(self.diff_frame, text=level, width=15, font=("Calibri", 12),
                             command=lambda r=remove_count: self.start_game(r))
             btn.pack(pady=5)
 
@@ -37,13 +37,13 @@ class SudokuGUI:
         btn_frame = tk.Frame(self.root)
         btn_frame.pack(pady=10)
         
-        tk.Button(btn_frame, text="Sprawdź błędy", bg="#bbdefb", 
+        tk.Button(btn_frame, text="Check for errors", bg="#bbdefb", 
                   command=self.toggle_highlight).pack(side=tk.LEFT, padx=5)
         
-        tk.Button(btn_frame, text="Wyczyść sprawdzenie", 
+        tk.Button(btn_frame, text="Clear markings", 
                   command=self.clear_highlight).pack(side=tk.LEFT, padx=5)
         
-        tk.Button(btn_frame, text="Sprawdź wynik końcowy", 
+        tk.Button(btn_frame, text="Validate me!", 
                   command=self.check_win).pack(side=tk.LEFT, padx=5)
 
     # ==============
@@ -103,7 +103,7 @@ class SudokuGUI:
                 is_prefilled = self.board[r][c] != 0
                 bg_color = "#f0f0f0" if is_prefilled else "white"
                 
-                entry = tk.Entry(self.main_frame, width=2, font=("Arial", 22, "bold"),
+                entry = tk.Entry(self.main_frame, width=2, font=("Calibri", 22, "bold"),
                                  justify="center", bd=0, bg=bg_color)
                 entry.grid(row=r, column=c, padx=(p_x, 1), pady=(p_y, 1), ipady=8)
                 
@@ -144,9 +144,9 @@ class SudokuGUI:
             for c in range(9):
                 val = self.entries[r][c].get()
                 if not val or not val.isdigit() or int(val) != self.solution[r][c]:
-                    messagebox.showerror("Błąd", "Plansza zawiera błędy lub nie jest pełna.")
+                    messagebox.showerror("Error", "Board has incorrectly placed numbers on it or there's still squares to fill")
                     return
-        messagebox.showinfo("Gratulacje!", "Sudoku ukończone poprawnie!")
+        messagebox.showinfo("Congratulations!", "Sudoku beaten!")
 
 if __name__ == "__main__":
     root = tk.Tk()
